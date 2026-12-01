@@ -1,4 +1,4 @@
-import { OmneoRequest } from '../types'
+import { OmneoRequest, IDClassOptions } from '../types'
 import Auth from '../id/resources/auth'
 import Profile from '../id/resources/profile'
 
@@ -9,8 +9,9 @@ export class ID {
   IDTokenExp?: number
   config: { [key: string]: any }
   baseURL: string
-  constructor (options: { tenant: string, config?: { [key: string]: any }, omneoAPIToken?: string, IDToken?: string, IDTokenExpiry?: number}) {
-    const { config, tenant, IDToken, IDTokenExpiry, omneoAPIToken } = options
+  readonly fetchImpl?: typeof fetch
+  constructor (options: IDClassOptions) {
+    const { config, tenant, IDToken, IDTokenExpiry, omneoAPIToken, fetch: fetchImpl } = options
 
     this.tenant = tenant
     this.config = config || {}
@@ -18,6 +19,11 @@ export class ID {
     this.IDToken = IDToken || ''
     this.baseURL = `https://api.${tenant}.getomneo.com/id/api/v1`
     if (IDTokenExpiry) this.IDTokenExp = IDTokenExpiry
+    this.fetchImpl = fetchImpl
+  }
+
+  get send (): typeof fetch {
+    return this.fetchImpl ?? globalThis.fetch
   }
 
   public auth = new Auth(this)
@@ -33,7 +39,8 @@ export class ID {
       Authorization: `Bearer ${this.IDToken}`
     })
 
-    const response = await fetch(url, {
+    const send = this.send
+    const response = await send(url, {
       method,
       headers,
       ...(body && { body: JSON.stringify(body) })

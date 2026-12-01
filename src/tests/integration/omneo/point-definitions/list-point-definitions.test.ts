@@ -18,8 +18,9 @@ describe('List Point Definitions', () => {
     const created = await simpleOmneoRequest('POST', '/points/definitions', payload)
     CREATED_POINT_DEFINITION_IDS.push(created.data.id)
 
+    // The API ignores a bare `handle`; list filters are `filter[<column>]`
     const params = {
-      handle: payload.handle
+      'filter[handle]': payload.handle
     }
     const response: PointDefinitionResponse = await omneoClient.pointDefinitions.list(params).catch((err) => {
       console.error('SDK List Point Definitions failed:', err)

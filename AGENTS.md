@@ -9,7 +9,9 @@ a file that already uses them.
 
 `@omneo/omneo-sdk` is a zero-runtime-dependency TypeScript SDK for the Omneo
 platform. It relies on global `fetch`/`Headers` (Node >= 20) — no axios, no
-HTTP wrapper library. Built with tsup to CJS + ESM + declaration files.
+HTTP wrapper library. Both clients take an optional `fetch` used instead of the
+global one for calls to their `baseURL` (`client.send`); requests to any other
+host keep the global `fetch`. Built with tsup to CJS + ESM + declaration files.
 
 The public API surface is exactly three things, exported from `src/index.ts`:
 
@@ -41,6 +43,7 @@ unsupported endpoints.
 | `src/id/resources/resource.ts` | Base `IDResource` class |
 | `src/types/` | All shared types, one kebab-case file per domain, barrel at `src/types/index.ts` |
 | `src/tests/integration/{omneo,id}/` | Vitest integration tests (live API — see Testing) |
+| `src/tests/unit/` | Offline tests of the clients themselves (a fake `fetch`, no network, no `.env`) |
 | `src/tests/lib/` | Test helpers, imported as `@lib` |
 | `src/tests/mocks/` | Static fixture data (NOT HTTP mocks, despite the name) |
 | `sample/sample.ts` | Dev scratchpad for hitting the SDK manually |
@@ -224,11 +227,16 @@ Canonical choices where existing code is split — use these in new code:
 
 ## Testing
 
-> ⚠️ **Every test in this repo is a live integration test.** All ~262
-> `*.test.ts` files create, update and delete real data against the tenant in
-> `.env` over the network. There is no HTTP mocking anywhere (`src/tests/mocks/`
-> is static fixture data, not mocks). Commit messages calling them "unit tests"
-> are a misnomer.
+> ⚠️ **Every test outside `src/tests/unit/` is a live integration test.** All
+> ~262 `*.test.ts` files under `src/tests/integration/` create, update and
+> delete real data against the tenant in `.env` over the network, with no HTTP
+> mocking (`src/tests/mocks/` is static fixture data, not mocks). Commit
+> messages calling them "unit tests" are a misnomer.
+>
+> `src/tests/unit/` is the one exception: it tests the clients' own plumbing
+> (the `fetch` option) against a fake `fetch`, stubs the global `fetch` so it
+> never reaches the network, and needs no `.env`. Resource behaviour is still
+> tested live.
 >
 > **Run only the test files relevant to your change**, e.g.
 > `npx vitest run src/tests/integration/omneo/tier-definitions/`.
