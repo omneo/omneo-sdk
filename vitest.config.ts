@@ -8,13 +8,14 @@ export default defineConfig(({ command, mode }) => {
   return {
     // vite config
     resolve: {
-      alias: {
-        '@': path.resolve(__dirname, 'src'),
-        '@omneo': path.resolve(__dirname, 'src/omneo'),
-        '@id': path.resolve(__dirname, 'src/id'),
-        '@types': path.resolve(__dirname, 'src/types'),
-        '@lib': path.resolve(__dirname, 'src/tests/lib')
-      }
+      // An array keeps the order explicit. `@omneo` must not catch the `@omneo/extension-kit` package.
+      alias: [
+        { find: /^@omneo(?=\/|$)(?!\/extension-kit(?:\/|$))/, replacement: path.resolve(__dirname, 'src/omneo') },
+        { find: '@id', replacement: path.resolve(__dirname, 'src/id') },
+        { find: '@types', replacement: path.resolve(__dirname, 'src/types') },
+        { find: '@lib', replacement: path.resolve(__dirname, 'src/tests/lib') },
+        { find: '@', replacement: path.resolve(__dirname, 'src') }
+      ]
     },
     test: {
       env,
