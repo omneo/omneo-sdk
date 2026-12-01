@@ -1,3 +1,10 @@
+# [1.39.0](https://github.com/omneo/omneo-sdk/compare/v1.38.0...v1.39.0) (2026-12-01)
+
+
+### Features
+
+* add a fetch option to the Omneo and ID clients (OM-8631) ([a838ff2](https://github.com/omneo/omneo-sdk/commit/a838ff2eeb192ff06aad7dbbd852da98d1c99856))
+
 # [1.38.0](https://github.com/omneo/omneo-sdk/compare/v1.37.1...v1.38.0) (2026-08-04)
 
 
