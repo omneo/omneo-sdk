@@ -66,14 +66,20 @@ export class Omneo {
   token: string
   config: OmneoConfig
   baseURL: string
+  readonly fetchImpl?: typeof fetch
 
   constructor (options: OmneoClassOptions) {
-    const { config, tenant, token, baseURL } = options
+    const { config, tenant, token, baseURL, fetch: fetchImpl } = options
 
     this.tenant = tenant
     this.config = config || {}
     this.token = token
     this.baseURL = baseURL || `https://api.${tenant}.getomneo.com/api/v3`
+    this.fetchImpl = fetchImpl
+  }
+
+  get send (): typeof fetch {
+    return this.fetchImpl ?? globalThis.fetch
   }
 
   public achievementDefinitions = new AchievementDefinitions(this)
@@ -155,7 +161,8 @@ export class Omneo {
       ...(requestHeaders && { ...requestHeaders })
     })
 
-    const response = await fetch(url, {
+    const send = this.send
+    const response = await send(url, {
       method,
       headers,
       ...(body && { body: JSON.stringify(body) })

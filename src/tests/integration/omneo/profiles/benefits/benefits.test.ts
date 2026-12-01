@@ -99,7 +99,8 @@ describe('Profile Benefits', async () => {
       profile_id: testProfileID,
       benefit_definition_id: definition.id,
       external_id: randomString(10),
-      expires_at: new Date(new Date().setDate(new Date().getDate() + 1)).toISOString().split('T')[0],
+      // A week ahead: a date one day ahead (UTC) is already past in Melbourne after 13:00 UTC
+      expires_at: new Date(new Date().setDate(new Date().getDate() + 7)).toISOString().split('T')[0],
       issued_at: '2024-12-06 08:30:00',
       timezone: 'Australia/Melbourne'
     }

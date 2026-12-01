@@ -5,6 +5,16 @@ export type OmneoClassOptions = {
   tenant: string
   token: string
   baseURL?: string
+  fetch?: typeof fetch
+}
+
+export type IDClassOptions = {
+  tenant: string
+  config?: { [key: string]: any }
+  omneoAPIToken?: string
+  IDToken?: string
+  IDTokenExpiry?: number
+  fetch?: typeof fetch
 }
 
 export type RequestParams = {[key: string]: any}

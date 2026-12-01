@@ -7,7 +7,8 @@ export default async function health (this: Omneo): Promise<{ status: number, st
   })
 
   const url = this.baseURL.replace('/api/v3', '/api/health')
-  const { status, statusText } = await fetch(url, {
+  const send = this.send
+  const { status, statusText } = await send(url, {
     method: 'get',
     headers
   })

@@ -6,7 +6,8 @@ export default class Auth extends IDResource {
     const formattedBody = { ...body }
     if (!formattedBody.id) delete formattedBody.id_handle
     const url = `${this.client.baseURL}/auth/token`
-    return fetch(url, {
+    const send = this.client.send
+    return send(url, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${this.client.omneoAPIToken}`,

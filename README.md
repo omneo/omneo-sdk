@@ -58,6 +58,28 @@ const client = new Omneo({
 })
 ```
 
+## Custom fetch
+
+Both clients take an optional `fetch`, used in place of the global `fetch` for every call they make to the Omneo API.
+Without it they use the global `fetch` as it is when each request is sent. In an Omneo extension, pass
+extension-kit's `traceFetch()` so every SDK call carries the request's trace headers (`X-Trace-ID`, and `traceparent`
+for a 32-hex id):
+
+```typescript
+import { Omneo, ID } from '@omneo/omneo-sdk'
+import { traceFetch } from '@omneo/extension-kit/trace'
+
+const omneoFetch = traceFetch() // one wrapper, made once and reused
+
+const client = new Omneo({ token: 'Your token', tenant: 'Your omneo tenant', fetch: omneoFetch })
+const IDClient = new ID({ tenant: 'Your omneo tenant', omneoAPIToken: 'Your token', fetch: omneoFetch })
+```
+
+The option is used for every request to the client's `baseURL` (the Omneo API unless you set another), and the
+client exposes it as `client.send`. Headers passed to `Omneo.call()` are kept (`ID.call()` does not take custom
+headers). The requests `profiles.createByDelegation` sends to the delegation's own URL use the global `fetch`, not
+this option, because that URL is not the Omneo API.
+
 # Documentation and Examples
 
 Using [Profiles](./src/omneo/resources/profiles/README.md)
