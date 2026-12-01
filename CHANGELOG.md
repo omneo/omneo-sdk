@@ -1,3 +1,10 @@
+## [1.39.1](https://github.com/omneo/omneo-sdk/compare/v1.39.0...v1.39.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **release:** create releases with the workflow's own GitHub token ([8f4e3f1](https://github.com/omneo/omneo-sdk/commit/8f4e3f166e809d7cbe6f2f59c561fb6dc6fb9ecc))
+
 # [1.39.0](https://github.com/omneo/omneo-sdk/compare/v1.38.0...v1.39.0) (2026-12-01)
 
 
