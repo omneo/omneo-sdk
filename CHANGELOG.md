@@ -1,3 +1,10 @@
+## [1.39.2](https://github.com/omneo/omneo-sdk/compare/v1.39.1...v1.39.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **release:** commit releases as github-actions[bot] ([79b89d7](https://github.com/omneo/omneo-sdk/commit/79b89d76bc82b5180cad1879917cf15be757676b))
+
 ## [1.39.1](https://github.com/omneo/omneo-sdk/compare/v1.39.0...v1.39.1) (2026-12-01)
 
 
