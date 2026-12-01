@@ -27,13 +27,14 @@ jobs:
       - name: Install Dependencies
         run: npm install
 
-      - name: Setup Git
-        run: |
-          git config --local user.name "Oliver Arkade"
-          git config --local user.email "oliver@arkade.com.au"
-
       - name: Semantic Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # @semantic-release/git commits as these, not as the git config; without them the release
+          # commit is authored by semantic-release-bot@martynus.net
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: npm run build && npx semantic-release
