@@ -1,3 +1,10 @@
+## [1.27.2](https://github.com/omneo/omneo-sdk/compare/v1.27.1...v1.27.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* no-op release to prove the release deploy key path ([3189139](https://github.com/omneo/omneo-sdk/commit/31891399a2b5f8ea466efd98d3efeca8b0ef18a0))
+
 ## [1.27.1](https://github.com/omneo/omneo-sdk/compare/v1.27.0...v1.27.1) (2026-12-14)
 
 
