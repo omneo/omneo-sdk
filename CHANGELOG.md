@@ -1,3 +1,10 @@
+## [1.27.1](https://github.com/omneo/omneo-sdk/compare/v1.27.0...v1.27.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* send no body on a GET ([#160](https://github.com/omneo/omneo-sdk/issues/160)) ([b9748ac](https://github.com/omneo/omneo-sdk/commit/b9748ac578d08d89d0349f7185cef973ddeaf299))
+
 # [1.27.0](https://github.com/omneo/omneo-sdk/compare/v1.26.1...v1.27.0) (2024-08-28)
 
 
