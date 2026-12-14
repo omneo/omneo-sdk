@@ -40,7 +40,7 @@ export class Omneo {
   public interactions = new Interactions(this)
 
   async call (requestParams: OmneoRequest): Promise<AxiosResponse> {
-    const { endpoint, params = {}, method, body = {} } = requestParams
+    const { endpoint, params = {}, method, body } = requestParams
     const queryParams = Object.keys(params).length && new URLSearchParams(params).toString()
     return axios({
       method,
@@ -48,7 +48,7 @@ export class Omneo {
       headers: {
         Authorization: `Bearer ${this.token}`
       },
-      data: body
+      ...(body !== undefined && { data: body })
     }).then((response) => response?.data)
   }
 }
