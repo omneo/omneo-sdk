@@ -1,9 +1,11 @@
 {
 	"ci": true,
 	"dryRun": false,
+	"repositoryUrl": "git@github.com:omneo/omneo-sdk.git",
 	"branches": [
 		{ "name": "master", "channel": "latest" },
 		"+([0-9])?(.{+([0-9]),x}).x",
+		{ "name": "master-1.27", "range": "1.27.x", "channel": "release-1.27.x" },
 		{ "name": "beta", "prerelease": true },
 		{ "name": "sdk5", "channel": "sdk5", "prerelease": "beta" }
 	],
