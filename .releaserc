@@ -1,6 +1,7 @@
 {
 	"ci": true,
 	"dryRun": false,
+	"repositoryUrl": "git@github.com:omneo/omneo-sdk.git",
 	"branches": [
 		{ "name": "master", "channel": "latest" },
 		"+([0-9])?(.{+([0-9]),x}).x",
