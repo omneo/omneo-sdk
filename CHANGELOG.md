@@ -1,3 +1,10 @@
+## [1.19.4](https://github.com/omneo/omneo-sdk/compare/v1.19.3...v1.19.4) (2026-12-14)
+
+
+### Bug Fixes
+
+* send no body on a GET ([fdaaa6a](https://github.com/omneo/omneo-sdk/commit/fdaaa6a6fbaeb9fded6a774b585b9421c83e11bc)), closes [#160](https://github.com/omneo/omneo-sdk/issues/160)
+
 ## [1.19.3](https://github.com/omneo/omneo-sdk/compare/v1.19.2...v1.19.3) (2023-09-11)
 
 
