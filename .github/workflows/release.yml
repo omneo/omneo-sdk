@@ -4,10 +4,16 @@ on:
   push:
     branches:
       - master
+      - 1.27.x
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    # semantic-release pushes the release commit and tag and creates the GitHub release
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
 
     steps:
       - name: Checkout Code
@@ -21,13 +27,12 @@ jobs:
       - name: Install Dependencies
         run: npm install
 
-      - name: Setup Git
-        run: |
-          git config --local user.name "Oliver Arkade"
-          git config --local user.email "oliver@arkade.com.au"
-
       - name: Semantic Release
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_ACTION_DEPLOY_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: tsc && npx semantic-release
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: npx tsc && npx semantic-release
