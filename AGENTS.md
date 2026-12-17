@@ -347,7 +347,7 @@ current behaviour. Raise them separately if relevant.
   root where they're silently dropped.
 - Boxed `Boolean` type in a few option/return positions.
 - `package.json` has `"engine"` (singular — inert; npm's field is `engines`),
-  an empty `description`, `@types/node` (v18) in runtime `dependencies`, and
+  an empty `description`, `@types/node` (v20) in runtime `dependencies`, and
   no `exports` map despite emitting `.mjs`.
 - `Resource.init?()` is a dead extension point — no resource implements it.
 - `src/types/general.ts` and `src/types/payment.ts` are missing from the types
